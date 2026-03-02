@@ -1,0 +1,49 @@
+build*
+dist
+lib_dist
+.vscode
+benchmark/temp
+benchmark/IMLane_paper/dataset
+third_party/**
+!third_party/CMakeLists.txt
+!third_party/spdlog/
+!third_party/spdlog/**
+!third_party/concurrentqueue/
+!third_party/concurrentqueue/**
+!third_party/nanoarrow/
+!third_party/nanoarrow/**
+
+*.egg-info
+
+__pycache__
+*.pyc
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app

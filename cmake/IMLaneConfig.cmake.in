@@ -1,0 +1,48 @@
+# Config file for IMLane framework
+# It accepts the following set variables
+# IMLANE_ARROW_PATH (optional)
+# IMLANE_FMT_PATH
+
+# It defines the following variables
+#
+#  IMLane_INCLUDE_DIRS - include directories for IMLane
+#  IMLane_LIBRARIES    - dynamic libraries to link against
+#  IMLane_STATIC_LIBRARIES    - static libraries to link against
+
+#  IMLane_C_LIBRARIES    - dynamic libraries to link against with only nanoarrow
+#  IMLane_C_STATIC_LIBRARIES    - static libraries to link against with only nanoarrow
+
+@PACKAGE_INIT@
+
+message(STATUS "IMLANE USE ARROW PATH: ${IMLANE_ARROW_PATH}")
+message(STATUS "IMLANE USE FMT PATH: ${IMLANE_FMT_PATH}")
+set(CMAKE_PREFIX_PATH ${IMLANE_ARROW_PATH} ${IMLANE_FMT_PATH} ${CMAKE_PREFIX_PATH})
+
+find_package(fmt REQUIRED)
+
+# Lib Arrow_cpp is optional
+find_package(Arrow)
+
+# Compute paths
+get_filename_component(IMLane_CMAKE_DIR "${CMAKE_CURRENT_LIST_FILE}" PATH)
+
+include("${IMLane_CMAKE_DIR}/IMLaneTargets.cmake")
+
+set(IMLane_INCLUDE_DIRS "@CONF_INCLUDE_DIRS@")
+
+set(IMLane_LIBRARIES 
+    dbendrt_cxx
+)
+
+set(IMLane_STATIC_LIBRARIES
+    dbendrt_cxx_a 
+)
+
+set(IMLane_C_LIBRARIES 
+    dbendrt_c
+)
+
+set(IMLane_C_STATIC_LIBRARIES
+    dbendrt_c_a 
+)
+

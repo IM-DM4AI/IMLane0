@@ -1,0 +1,27 @@
+version: '3.3'
+services:
+  IMLane_base:
+    image: imlane:xxx
+    command: /bin/bash
+    build:
+      context: .
+      dockerfile: DOCKERFILE
+    privileged: true
+    cap_add:
+      - SYS_ADMIN
+      - IPC_LOCK
+    shm_size: 80GB
+    stdin_open: true
+    tty: true
+
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+        limits:
+          cpus: '8.0'
+
+    cpuset: "1-8"

@@ -1,0 +1,18 @@
+version: '3.3'
+services:
+  IMLane_dev:
+    image: imlane:xxx
+    build:
+      context: .
+      dockerfile: DOCKERFILE
+    privileged: true
+    cap_add:
+      - SYS_ADMIN
+      - IPC_LOCK
+    shm_size: 40GB
+    command: /bin/bash
+    stdin_open: true
+    tty: true
+
+    # cpus: 32
+    # cpuset: "1-33"

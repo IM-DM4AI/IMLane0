@@ -1,0 +1,17 @@
+FROM imlane:xxx
+
+USER root
+
+RUN apt-get update && \
+    apt-get install -y \
+    linux-tools-generic \
+    lsof \
+    xclip \
+    openssh-server \
+    nano \
+    net-tools \
+    cloc \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN ln -s $(find /usr/lib/linux-tools/*/perf | head -1) /usr/bin/gperf || true
